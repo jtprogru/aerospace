@@ -2,6 +2,9 @@ after-login-command = []
 
 after-startup-command = []
 
+# Re-position Telegram when its workspace becomes focused (workspace C → right half).
+exec-on-workspace-change = ['/Users/jtprogru/.config/aerospace/scripts/aerospace-on-change.sh']
+
 start-at-login = false
 
 enable-normalization-flatten-containers = true
@@ -71,6 +74,10 @@ outer.right = 5
 # - Arrows.         left, down, up, right
 
 # All possible modifiers: cmd, alt, ctrl, shift
+
+# NOTE: cmd-shift-left / cmd-shift-right are intentionally NOT bound here —
+# they are reserved for tab navigation inside Ghostty. Do not add bindings
+# on these shortcuts.
 
 # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
@@ -199,7 +206,15 @@ run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
 if.app-id = 'com.tdesktop.Telegram'
-run = 'move-node-to-workspace C'
+run = [
+    'move-node-to-workspace C',
+    'layout floating',
+    'exec-and-forget /Users/jtprogru/.config/aerospace/scripts/position-telegram-right.sh',
+]
+
+[[on-window-detected]]
+if.app-id = 'ru.sibirix.singularitydesktop'
+run = 'move-node-to-workspace F'
 
 [[on-window-detected]]
 if.app-id = 'com.apple.mail'
